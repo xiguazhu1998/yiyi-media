@@ -1,0 +1,25 @@
+services:
+  license-agent:
+    volumes:
+      - /opt/yiyipatch/v3/agent/yiyi-license-agent:/usr/local/bin/yiyi-license-agent:ro
+  license-sync:
+    mem_limit: 128m
+    environment:
+      YIYI_LICENSE_AGENT_LISTEN: 127.0.0.1:18092
+    volumes:
+      - /opt/yiyipatch/v3/agent/yiyi-license-agent:/usr/local/bin/yiyi-license-agent:ro
+  config:
+    volumes:
+      - /opt/yiyipatch/v3/config/libyiyi_license_native.so:/opt/yiyi/lib/libyiyi_license_native.so:ro
+  user:
+    volumes:
+      - /opt/yiyipatch/v3/user/libyiyi_license_native.so:/opt/yiyi/lib/libyiyi_license_native.so:ro
+  media:
+    volumes:
+      - /opt/yiyipatch/v3/media/libyiyi_license_native.so:/opt/yiyi/lib/libyiyi_license_native.so:ro
+  gateway:
+    mem_limit: 640m
+    volumes:
+      - /opt/yiyipatch/v3/gateway/libyiyi_license_native.so:/opt/yiyi/lib/libyiyi_license_native.so:ro
+  frontend:
+    mem_limit: 128m
